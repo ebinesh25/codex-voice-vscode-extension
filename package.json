@@ -1,0 +1,79 @@
+{
+  "name": "codex-voice-vscode",
+  "displayName": "Codex Voice Input",
+  "description": "Capture speech with hns and insert the transcript into the active VS Code terminal.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:codexVoice.captureToTerminal"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexVoice.captureToTerminal",
+        "title": "Codex Voice: Capture To Terminal"
+      }
+    ],
+    "configuration": {
+      "title": "Codex Voice",
+      "properties": {
+        "codexVoice.pythonPath": {
+          "type": "string",
+          "default": "/home/positron/.local/share/uv/tools/hns/bin/python",
+          "description": "Python interpreter used to run the voice bridge."
+        },
+        "codexVoice.bridgeScript": {
+          "type": "string",
+          "default": "",
+          "description": "Optional absolute path override for the bridge script. Leave empty to use the bundled script."
+        },
+        "codexVoice.silenceMs": {
+          "type": "number",
+          "default": 700,
+          "minimum": 300,
+          "description": "Milliseconds of trailing silence before recording stops."
+        },
+        "codexVoice.maxDurationMs": {
+          "type": "number",
+          "default": 30000,
+          "minimum": 1000,
+          "description": "Maximum recording duration in milliseconds."
+        },
+        "codexVoice.minSpeechMs": {
+          "type": "number",
+          "default": 250,
+          "minimum": 100,
+          "description": "Minimum speech duration before silence can end recording."
+        },
+        "codexVoice.rmsThreshold": {
+          "type": "number",
+          "default": 0.015,
+          "minimum": 0.001,
+          "description": "RMS threshold used to detect speech."
+        },
+        "codexVoice.language": {
+          "type": "string",
+          "default": "",
+          "description": "Optional language override passed to Whisper, for example en."
+        },
+        "codexVoice.model": {
+          "type": "string",
+          "default": "",
+          "description": "Optional Whisper model override. Leave empty to use HNS defaults."
+        },
+        "codexVoice.normalizeNewlines": {
+          "type": "boolean",
+          "default": true,
+          "description": "Replace line breaks in the transcript with spaces before inserting it."
+        }
+      }
+    }
+  }
+}
